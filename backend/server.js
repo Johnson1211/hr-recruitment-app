@@ -32,25 +32,36 @@ app.use(async (req, res, next) => {
 });
 
 // Security middleware
-app.use(helmet());
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000' }));
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
+app.use(cors({
+  origin: '*',
+  credentials: true
+}));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: process.env.NODE_ENV === 'development' ? 10000 : 100,
+  max: process.env.NODE_ENV === 'development' ? 10000 : 1000,
   message: 'Too many requests from this IP.'
 });
 app.use('/api/', limiter);
 
 // Static files for uploads
 const fs = require('fs');
-const uploadDir = process.env.UPLOAD_DIR || 'uploads';
-const uploadPath = path.join(__dirname, uploadDir);
-if (!fs.existsSync(uploadPath)) {
-  fs.mkdirSync(uploadPath, { recursive: true });
+const uploadPath = process.env.VERCEL 
+  ? '/tmp/uploads' 
+  : path.join(__dirname, process.env.UPLOAD_DIR || 'uploads');
+
+try {
+  if (!fs.existsSync(uploadPath)) {
+    fs.mkdirSync(uploadPath, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Upload directory creation skipped:', err.message);
 }
 app.use('/uploads', express.static(uploadPath));
 

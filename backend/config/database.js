@@ -1,4 +1,5 @@
 const { Sequelize } = require('sequelize');
+const pg = require('pg');
 const path = require('path');
 require('dotenv').config();
 
@@ -10,6 +11,7 @@ const connectionUrl = process.env.DATABASE_URL || (process.env.VERCEL || process
 if (connectionUrl) {
   sequelize = new Sequelize(connectionUrl, {
     dialect: 'postgres',
+    dialectModule: pg,
     dialectOptions: {
       ssl: {
         require: true,

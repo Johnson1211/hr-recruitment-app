@@ -46,7 +46,7 @@ const Job = sequelize.define('Job', {
     defaultValue: 'mid'
   },
   skills_required: {
-    type: DataTypes.JSON,
+    type: sequelize.getDialect() === 'postgres' ? DataTypes.ARRAY(DataTypes.STRING) : DataTypes.JSON,
     defaultValue: []
   },
   deadline: {

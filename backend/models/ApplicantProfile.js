@@ -16,7 +16,7 @@ const ApplicantProfile = sequelize.define('ApplicantProfile', {
     type: DataTypes.STRING(500)
   },
   skills: {
-    type: DataTypes.JSON,
+    type: sequelize.getDialect() === 'postgres' ? DataTypes.ARRAY(DataTypes.STRING) : DataTypes.JSON,
     defaultValue: []
   },
   education: {
