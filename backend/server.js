@@ -17,6 +17,20 @@ const notificationRoutes = require('./routes/notifications');
 
 const app = express();
 
+// Auto sync DB once on serverless environment
+let dbSynced = false;
+app.use(async (req, res, next) => {
+  if (!dbSynced) {
+    try {
+      await sequelize.sync();
+      dbSynced = true;
+    } catch (err) {
+      console.error('Database auto-sync notice:', err?.message || err);
+    }
+  }
+  next();
+});
+
 // Security middleware
 app.use(helmet());
 app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000' }));
