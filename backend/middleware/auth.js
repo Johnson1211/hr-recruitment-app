@@ -9,7 +9,8 @@ const authenticate = async (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const jwtSecret = process.env.JWT_SECRET || 'worknest_jwt_secret_key_2026_default_fallback_xyz';
+    const decoded = jwt.verify(token, jwtSecret);
 
     const user = await User.findByPk(decoded.id, {
       include: [

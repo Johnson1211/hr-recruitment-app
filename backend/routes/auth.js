@@ -11,15 +11,18 @@ const { authenticate } = require('../middleware/auth');
 const router = express.Router();
 
 // Generate tokens
+const JWT_SECRET = process.env.JWT_SECRET || 'worknest_jwt_secret_key_2026_default_fallback_xyz';
+const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || JWT_SECRET;
+
 const generateTokens = (user) => {
   const accessToken = jwt.sign(
     { id: user.id, email: user.email, role: user.role },
-    process.env.JWT_SECRET,
+    JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || '1h' }
   );
   const refreshToken = jwt.sign(
     { id: user.id },
-    process.env.JWT_REFRESH_SECRET,
+    JWT_REFRESH_SECRET,
     { expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d' }
   );
   return { accessToken, refreshToken };
@@ -164,7 +167,7 @@ router.post('/refresh', async (req, res, next) => {
       return res.status(401).json({ message: 'Refresh token required.' });
     }
 
-    const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+    const decoded = jwt.verify(refreshToken, JWT_REFRESH_SECRET);
     const user = await User.findByPk(decoded.id);
 
     if (!user || user.status === 'inactive') {

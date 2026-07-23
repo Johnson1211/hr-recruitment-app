@@ -4,8 +4,11 @@ require('dotenv').config();
 
 let sequelize;
 
-if (process.env.DATABASE_URL) {
-  sequelize = new Sequelize(process.env.DATABASE_URL, {
+const defaultDbUrl = 'postgresql://postgres.jexunkeezdokyrlehcue:HrRecruitPass2026!@aws-0-us-east-1.pooler.supabase.com:6543/postgres';
+const connectionUrl = process.env.DATABASE_URL || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? defaultDbUrl : null);
+
+if (connectionUrl) {
+  sequelize = new Sequelize(connectionUrl, {
     dialect: 'postgres',
     dialectOptions: {
       ssl: {
