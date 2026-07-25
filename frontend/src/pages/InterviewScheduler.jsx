@@ -76,10 +76,10 @@ export default function InterviewScheduler() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Interview Scheduler</h1>
-          <p className="text-slate-500 mt-1">Schedule and manage candidate interviews</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Interview Scheduler</h1>
+          <p className="text-slate-500 text-sm mt-0.5">Schedule and manage candidate interviews</p>
         </div>
         <button onClick={() => setShowModal(true)} className="btn-primary">
           <Plus className="w-4 h-4" />

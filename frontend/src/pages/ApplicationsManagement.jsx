@@ -119,10 +119,10 @@ export default function ApplicationsManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Applications</h1>
-          <p className="text-slate-500 mt-1">Review, filter, group and manage candidate applications</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Applications</h1>
+          <p className="text-slate-500 text-sm mt-0.5">Review, filter, group and manage candidate applications</p>
         </div>
         <div className="flex items-center gap-3">
           <button 

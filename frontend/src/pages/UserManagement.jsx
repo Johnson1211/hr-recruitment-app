@@ -126,10 +126,10 @@ export default function UserManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">User Management</h1>
-          <p className="text-slate-500 mt-1">Manage applicant and admin accounts, change roles, and reset passwords</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">User Management</h1>
+          <p className="text-slate-500 text-sm mt-0.5">Manage applicant and admin accounts, change roles, and reset passwords</p>
         </div>
         <button
           onClick={() => setIsAddUserModalOpen(true)}
@@ -172,13 +172,16 @@ export default function UserManagement() {
         </div>
       </div>
 
+      {/* Users Table */}
       <div className="dashboard-card overflow-hidden">
         {isLoading ? (
-          <div className="flex items-center justify-center py-12">
+          <div className="flex items-center justify-center py-20">
             <Loader2 className="w-8 h-8 text-primary-500 animate-spin" />
+            <span className="ml-3 text-slate-500">Loading users...</span>
           </div>
         ) : (
-          <table className="w-full">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px]">
             <thead className="bg-slate-50 border-b border-slate-100">
               <tr>
                 <th className="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4">User</th>
@@ -293,6 +296,7 @@ export default function UserManagement() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 

@@ -112,10 +112,10 @@ export default function JobManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Job Management</h1>
-          <p className="text-slate-500 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Job Management</h1>
+          <p className="text-slate-500 text-sm mt-0.5">
             Create and manage job postings
             {allJobs.length > 0 && (
               <span className="ml-2 px-2 py-0.5 bg-primary-50 text-primary-600 text-xs font-semibold rounded-full">

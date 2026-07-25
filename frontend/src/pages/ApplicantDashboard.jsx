@@ -62,12 +62,12 @@ export default function ApplicantDashboard() {
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
       {/* Premium Welcome Header Card */}
-      <div className="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-8 text-white relative overflow-hidden shadow-lg shadow-emerald-500/20">
+      <div className="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-lg shadow-emerald-500/20">
         <div className="relative z-10 max-w-2xl">
           <span className="bg-white/20 text-white text-xs font-semibold px-3.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
             Applicant Space
           </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold mt-4 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mt-3 sm:mt-4 tracking-tight">
             Welcome back, {user?.name || 'Candidate'}! 🚀
           </h1>
           <p className="text-emerald-50/90 mt-2 text-sm md:text-base leading-relaxed font-light">
